@@ -118,14 +118,30 @@ tr.low-stock td {
     font-weight: 600;
 }
 
-/* Edit link */
-td a {
+/* Action buttons */
+td.actions {
+    white-space: nowrap;
+}
+
+.action-sep {
+    color: #ccc;
+    margin: 0 4px;
+}
+
+.btn-edit {
     color: #5c3d97;
     text-decoration: none;
     font-weight: 600;
 }
 
-td a:hover {
+.btn-delete {
+    color: #ac1515;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.btn-edit:hover,
+.btn-delete:hover {
     text-decoration: underline;
 }
 
@@ -195,4 +211,79 @@ td a:hover {
 
 .cancel:hover {
     text-decoration: underline;
+}
+
+/* ── Report page ─────────────────────────────────────────────── */
+
+.nav {
+    margin-bottom: 20px;
+}
+
+.nav a button {
+    padding: 8px 16px;
+    background: #5c3d97;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+.nav a button:hover {
+    background: #4a2e80;
+}
+
+.report-cards {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.report-card {
+    flex: 1;
+    min-width: 180px;
+    background: #f5f5f5;
+    border-radius: 8px;
+    padding: 16px 20px;
+    text-align: center;
+}
+
+.report-card-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2f5f4d;
+}
+
+.report-card-label {
+    font-size: 0.8rem;
+    color: #666;
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.report-section {
+    margin-bottom: 32px;
+}
+
+.report-heading {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #5c3d97;
+    border-left: 4px solid #5c3d97;
+    padding-left: 10px;
+    margin-bottom: 12px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+th.num,
+td.num {
+    text-align: center;
+}
+
+.muted {
+    color: #bbb;
 }

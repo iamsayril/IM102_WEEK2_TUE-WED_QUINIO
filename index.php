@@ -28,7 +28,6 @@ $sql .= " ORDER BY p.id ASC";
 
 $result = $conn->query($sql);
 
-// Aggregate stats (mirrors same filters)
 $stats_sql = "SELECT COUNT(*) AS total, SUM(p.stock) AS total_stock,
                      SUM(p.price * p.stock) AS total_value,
                      SUM(CASE WHEN p.stock < 20 THEN 1 ELSE 0 END) AS low_stock
@@ -47,7 +46,6 @@ if (!empty($category)) {
 
 $stats = $conn->query($stats_sql)->fetch_assoc();
 
-// Category dropdown options
 $categories = $conn->query("SELECT DISTINCT name FROM categories ORDER BY name");
 ?>
 <!DOCTYPE html>
@@ -60,32 +58,30 @@ $categories = $conn->query("SELECT DISTINCT name FROM categories ORDER BY name")
     <div class="container">
         <h1>Product Inventory</h1>
 
-<!-- Search & Filter Form -->
-<form method="GET" class="filters">
-    <input type="text" name="search" placeholder="Search by name or description..."
-           value="<?= htmlspecialchars($search) ?>">
-    <select name="category">
-        <option value="">All Categories</option>
-        <?php while ($c = $categories->fetch_assoc()): ?>
-            <option <?= $category === $c['name'] ? 'selected' : '' ?>>
-                <?= htmlspecialchars($c['name']) ?>
-            </option>
-        <?php endwhile; ?>
-    </select>
-    <button type="submit">Filter</button>
-    <a href="index.php"><button type="button">Reset</button></a>
-    <a href="add.php"><button type="button" class="btn-add">Add Product</button></a>
-</form>
+        <form method="GET" class="filters">
+            <input type="text" name="search" placeholder="Search by name or description..."
+                   value="<?= htmlspecialchars($search) ?>">
+            <select name="category">
+                <option value="">All Categories</option>
+                <?php while ($c = $categories->fetch_assoc()): ?>
+                    <option <?= $category === $c['name'] ? 'selected' : '' ?>>
+                        <?= htmlspecialchars($c['name']) ?>
+                    </option>
+                <?php endwhile; ?>
+            </select>
+            <button type="submit">Filter</button>
+            <a href="index.php"><button type="button">Reset</button></a>
+            <a href="add.php"><button type="button" class="btn-add">Add Product</button></a>
+            <a href="report.php"><button type="button" class="btn-report">View Report</button></a>
+        </form>
 
-        <!-- Summary Bar -->
-<div class="summary-bar">
-    <span>Total Products: <strong><?= $stats['total'] ?></strong></span>
-    <span>Total Stock: <strong><?= $stats['total_stock'] ?? 0 ?></strong></span>
-    <span>Inventory Value: <strong>₱<?= number_format($stats['total_value'] ?? 0, 2) ?></strong></span>
-    <span class="low">Low Stock: <strong><?= $stats['low_stock'] ?></strong></span>
-</div>
+        <div class="summary-bar">
+            <span>Total Products: <strong><?= $stats['total'] ?></strong></span>
+            <span>Total Stock: <strong><?= $stats['total_stock'] ?? 0 ?></strong></span>
+            <span>Inventory Value: <strong>₱<?= number_format($stats['total_value'] ?? 0, 2) ?></strong></span>
+            <span class="low">Low Stock: <strong><?= $stats['low_stock'] ?></strong></span>
+        </div>
 
-        <!-- Product Table -->
         <table>
             <tr>
                 <th>ID</th>
@@ -97,7 +93,7 @@ $categories = $conn->query("SELECT DISTINCT name FROM categories ORDER BY name")
                 <th>Supplier</th>
                 <th>Contact Person</th>
                 <th>Created At</th>
-                <th>Action</th>
+                <th>Actions</th>
             </tr>
 
             <?php while ($row = $result->fetch_assoc()): ?>
@@ -111,7 +107,12 @@ $categories = $conn->query("SELECT DISTINCT name FROM categories ORDER BY name")
                     <td><?= htmlspecialchars($row['supplier_name']) ?></td>
                     <td><?= htmlspecialchars($row['contact_name']) ?></td>
                     <td><?= $row['created_at'] ?></td>
-                    <td><a href="edit.php?id=<?= $row['id'] ?>">Edit</a></td>
+                    <td class="actions">
+                        <a href="edit.php?id=<?= $row['id'] ?>" class="btn-edit">Edit</a>
+                        <a href="delete.php?id=<?= $row['id'] ?>"
+                           onclick="return confirm('Delete <?= htmlspecialchars(addslashes($row['name'])) ?>?')"
+                           class="btn-delete">Delete</a>
+                    </td>
                 </tr>
             <?php endwhile; ?>
         </table>

@@ -47,6 +47,7 @@ $suppliers  = $conn->query("SELECT id, name FROM suppliers ORDER BY name");
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <?php include 'navbar.php'; ?>
     <div class="container form-page">
         <h1>Add Product</h1>
 

@@ -1,11 +1,9 @@
 <?php
 require_once 'config.php';
 
-// Get filter inputs
 $search = $_GET['search'] ?? '';
 $category = $_GET['category'] ?? '';
 
-// Dynamic WHERE clause
 $sql = "SELECT p.id, p.name, p.description, p.price, p.stock, p.created_at,
                c.name AS category_name,
                s.name AS supplier_name,
@@ -51,12 +49,16 @@ $categories = $conn->query("SELECT DISTINCT name FROM categories ORDER BY name")
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Product List</title>
-    <link rel="stylesheet" href="style.css">
+<title>Inventory System</title>
+<link rel="stylesheet" href="style.css?v=1">
 </head>
 <body>
+
+<?php include 'navbar.php'; ?>
     <div class="container">
         <h1>Product Inventory</h1>
+        <br>
+        <br>
 
         <form method="GET" class="filters">
             <input type="text" name="search" placeholder="Search by name or description..."

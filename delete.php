@@ -25,7 +25,7 @@ if (!$products) {
     <title>Delete Product</title>
     <style>
         body { font-family: Arial; margin: 20px; }
-        .container { font-family:cursive; max-width: 450px; margin: 50px auto; background: white; padding: 30px; border-radius: 8px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .container { font-family:Arial; max-width: 450px; margin: 50px auto; background: white; padding: 30px; border-radius: 8px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
         .warning { color: #f44336; font-size: 1.1em; margin: 20px 0; }
         .name { font-size: 1.3em; font-weight: bold; color: #333; }
         .details { color: #666; margin: 10px 0; }
